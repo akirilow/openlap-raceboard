@@ -35,6 +35,10 @@ itself is saved as the rollback image.
 It keeps the last 5 rollback tags of this image and does not prune anything
 else. The Docker build cache therefore grows over time.
 
+Aborted runs also create a rollback tag, so after several failed attempts the
+last good image can drop out of the 5 that are kept: after a failure, use the
+rollback command first, before running the script again.
+
 ## Rollback
 
 Nothing is rolled back automatically. List the available images and start an
