@@ -29,6 +29,9 @@ requests the start page inside the container. It exits non-zero if any of
 these steps fails. It does not check the reverse proxy, so open the app in a
 browser afterwards.
 
+If the image of the running container is no longer available, the container
+itself is saved as the rollback image.
+
 It keeps the last 5 rollback tags of this image and does not prune anything
 else. The Docker build cache therefore grows over time.
 

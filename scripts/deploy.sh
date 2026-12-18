@@ -156,7 +156,13 @@ main() {
   repo="$image"
   if [[ "${repo##*/}" == *:* ]]; then repo="${repo%:*}"; fi
   rollback_ref="${repo}:rollback-$(date +%Y%m%d-%H%M%S)"
-  docker tag "$running" "$rollback_ref" || die "Cannot tag the running image, nothing deployed"
+  # With the containerd image store the image of a running container can be gone,
+  # for example after a build without recreating it. Save the container instead.
+  if ! docker tag "$running" "$rollback_ref"; then
+    warn "The running image cannot be tagged, saving the container as an image"
+    docker commit "$cid" "$rollback_ref" >/dev/null \
+      || die "Cannot save the running container, nothing deployed"
+  fi
   echo "$rollback_ref"
 
   step "Updating $BRANCH"
