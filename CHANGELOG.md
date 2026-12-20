@@ -1,19 +1,3 @@
-2.7.1 2026-04-20
-----------------
-
-- Fix RaceBoard: configure Traefik labels for HTTPS with certresolver and docker network variable.
-
-
-2.7.0 2026-04-19
-----------------
-
-- Add RaceBoard integration: send best lap times via HTTP POST.
-
-- Add RaceBoard URL setting in settings page.
-
-- Add Docker setup with Traefik support.
-
-
 2.6.0 2026-04-04
 ----------------
 
